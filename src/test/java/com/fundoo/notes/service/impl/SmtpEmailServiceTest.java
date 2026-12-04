@@ -1,5 +1,12 @@
 package com.fundoo.notes.service.impl;
 
+/*
+ * Class Name  : SmtpEmailServiceTest
+ * Description : Tests SmtpEmailService behavior and contracts.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -30,6 +37,7 @@ class SmtpEmailServiceTest {
         );
     }
 
+    // Verifies sends verification link.
     @Test
     void sendsVerificationLink() {
         emailService.sendVerificationEmail("user@example.com", "verify-token");
@@ -45,6 +53,7 @@ class SmtpEmailServiceTest {
         ));
     }
 
+    // Verifies sends password reset link.
     @Test
     void sendsPasswordResetLink() {
         emailService.sendPasswordResetEmail("user@example.com", "reset-token");
@@ -60,6 +69,7 @@ class SmtpEmailServiceTest {
         ));
     }
 
+    // Verifies skips sending when mail username is blank.
     @Test
     void skipsSendingWhenMailUsernameIsBlank() {
         SmtpEmailService service = new SmtpEmailService(
@@ -74,4 +84,35 @@ class SmtpEmailServiceTest {
                 org.mockito.ArgumentMatchers.any(SimpleMailMessage.class)
         );
     }
+
+    // Verifies skips sending password reset when mail username is blank.
+    @Test
+    void skipsSendingPasswordResetWhenMailUsernameIsBlank() {
+        SmtpEmailService service = new SmtpEmailService(
+                mailSender,
+                "   ",
+                "http://localhost:5173"
+        );
+
+        service.sendPasswordResetEmail("user@example.com", "token");
+
+        verify(mailSender, never()).send(
+                org.mockito.ArgumentMatchers.any(SimpleMailMessage.class)
+        );
+    }
+
+    // Verifies sets recipient and sender on verification email.
+    @Test
+    void setsRecipientAndSenderOnVerificationEmail() {
+        emailService.sendVerificationEmail("recipient@example.com", "verify-123");
+
+        ArgumentCaptor<SimpleMailMessage> captor = ArgumentCaptor.forClass(SimpleMailMessage.class);
+        verify(mailSender).send(captor.capture());
+
+        SimpleMailMessage message = captor.getValue();
+        assertTrue(message.getTo() != null && message.getTo().length == 1);
+        assertTrue("recipient@example.com".equals(message.getTo()[0]));
+        assertTrue("noreply@example.com".equals(message.getFrom()));
+    }
 }
+

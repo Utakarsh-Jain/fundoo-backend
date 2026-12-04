@@ -9,6 +9,13 @@ import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
+/*
+ * Class Name  : SmtpEmailService
+ * Description : Sends verification and password reset emails via JavaMailSender.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 @Service
 public class SmtpEmailService implements EmailService {
 
@@ -19,6 +26,7 @@ public class SmtpEmailService implements EmailService {
     private final String username;
     private final String frontendBaseUrl;
 
+    // Initializes SmtpEmailService dependencies.
     public SmtpEmailService(
             JavaMailSender mailSender,
             @Value("${spring.mail.username:}") String username,
@@ -29,9 +37,11 @@ public class SmtpEmailService implements EmailService {
         this.frontendBaseUrl = frontendBaseUrl;
     }
 
+    // Handles send verification email.
     @Override
     public void sendVerificationEmail(String email, String token) {
         String link = frontendBaseUrl + "/verify-email?token=" + token;
+        // Handles send.
         send(
                 email,
                 "Verify your Fundoo Notes email",
@@ -42,9 +52,11 @@ public class SmtpEmailService implements EmailService {
         );
     }
 
+    // Handles send password reset email.
     @Override
     public void sendPasswordResetEmail(String email, String token) {
         String link = frontendBaseUrl + "/reset-password?token=" + token;
+        // Handles send.
         send(
                 email,
                 "Reset your Fundoo Notes password",
@@ -56,6 +68,7 @@ public class SmtpEmailService implements EmailService {
         );
     }
 
+    // Handles send.
     private void send(String to, String subject, String text) {
         if (username == null || username.isBlank()) {
             logger.warn("Auth email skipped because MAIL_USERNAME is not configured");
@@ -72,3 +85,4 @@ public class SmtpEmailService implements EmailService {
         logger.info("Auth email sent to {}", to);
     }
 }
+

@@ -43,5 +43,7 @@ public interface NoteRepository extends JpaRepository<Note, Long> {
             value = "DELETE FROM note_labels WHERE label_id = :labelId",
             nativeQuery = true
     )
+    // Handles delete label mappings.
     void deleteLabelMappings(@Param("labelId") Long labelId);
 }
+

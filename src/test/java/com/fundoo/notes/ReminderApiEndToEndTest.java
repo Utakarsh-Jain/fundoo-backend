@@ -1,5 +1,12 @@
 package com.fundoo.notes;
 
+/*
+ * Class Name  : ReminderApiEndToEndTest
+ * Description : Tests ReminderApiEndToEnd behavior and contracts.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
@@ -92,6 +99,7 @@ class ReminderApiEndToEndTest {
                 .build();
     }
 
+    // Verifies get returns reminders through the web layer.
     @Test
     void getReturnsRemindersThroughTheWebLayer() throws Exception {
         when(reminderService.getAllReminders("Bearer token"))
@@ -107,6 +115,7 @@ class ReminderApiEndToEndTest {
                         .value(reminderTime.toString()));
     }
 
+    // Verifies put updates reminder through the web layer.
     @Test
     void putUpdatesReminderThroughTheWebLayer() throws Exception {
         when(reminderService.updateReminder(
@@ -124,6 +133,7 @@ class ReminderApiEndToEndTest {
                         .value(reminderTime.toString()));
     }
 
+    // Verifies put rejects past reminder time.
     @Test
     void putRejectsPastReminderTime() throws Exception {
         String past = LocalDateTime.now().minusDays(1).withNano(0).toString();
@@ -138,6 +148,7 @@ class ReminderApiEndToEndTest {
                         .value("Reminder time must be in the future"));
     }
 
+    // Verifies put returns not found for missing reminder.
     @Test
     void putReturnsNotFoundForMissingReminder() throws Exception {
         when(reminderService.updateReminder(
@@ -154,6 +165,7 @@ class ReminderApiEndToEndTest {
                         .value("Reminder not found"));
     }
 
+    // Verifies delete removes reminder through the web layer.
     @Test
     void deleteRemovesReminderThroughTheWebLayer() throws Exception {
         mockMvc.perform(delete("/api/reminders/100")
@@ -163,3 +175,4 @@ class ReminderApiEndToEndTest {
         verify(reminderService).deleteReminder(100L, "Bearer token");
     }
 }
+

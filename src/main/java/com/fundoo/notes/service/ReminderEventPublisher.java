@@ -12,5 +12,7 @@ import com.fundoo.notes.event.ReminderEvent;
 
 public interface ReminderEventPublisher {
 
+    // Handles publish.
     void publish(ReminderEvent event);
 }
+

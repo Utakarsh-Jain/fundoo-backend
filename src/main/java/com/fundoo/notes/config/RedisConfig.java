@@ -8,9 +8,18 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.serializer.GenericJacksonJsonRedisSerializer;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
 
+/*
+ * Class Name  : RedisConfig
+ * Description : Configures RedisTemplate with string key serializers
+ *               and JSON value serializers.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 @Configuration
 public class RedisConfig {
 
+    // Creates a RedisTemplate configured with string keys and JSON values.
     @Bean
     public RedisTemplate<String, Object> redisTemplate(
             RedisConnectionFactory connectionFactory) {

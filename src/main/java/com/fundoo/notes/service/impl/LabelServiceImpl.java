@@ -42,6 +42,7 @@ public class LabelServiceImpl implements LabelService {
     private final UserRepository userRepository;
     private final TokenService tokenService;
 
+    // Initializes LabelServiceImpl dependencies.
     public LabelServiceImpl(
             LabelRepository labelRepository,
             NoteRepository noteRepository,
@@ -54,6 +55,7 @@ public class LabelServiceImpl implements LabelService {
         this.tokenService = tokenService;
     }
 
+    // Handles create label.
     @Override
     @Transactional
     public LabelResponseDto createLabel(
@@ -82,6 +84,7 @@ public class LabelServiceImpl implements LabelService {
         return mapToResponse(savedLabel);
     }
 
+    // Handles update label.
     @Override
     @Transactional
     @CacheEvict(value = "notes", allEntries = true)
@@ -120,6 +123,7 @@ public class LabelServiceImpl implements LabelService {
         return mapToResponse(savedLabel);
     }
 
+    // Handles get all labels.
     @Override
     @Transactional(readOnly = true)
     public List<LabelResponseDto> getAllLabels(String token) {
@@ -132,6 +136,7 @@ public class LabelServiceImpl implements LabelService {
                 .toList();
     }
 
+    // Handles delete label.
     @Override
     @Transactional
     @CacheEvict(value = "notes", allEntries = true)
@@ -190,6 +195,7 @@ public class LabelServiceImpl implements LabelService {
         );
     }
 
+    // Handles assign label to note.
     @Override
     @Transactional
     @CacheEvict(value = "notes", allEntries = true)
@@ -223,6 +229,7 @@ public class LabelServiceImpl implements LabelService {
         );
     }
 
+    // Handles remove label from note.
     @Override
     @Transactional
     @CacheEvict(value = "notes", allEntries = true)
@@ -256,3 +263,4 @@ public class LabelServiceImpl implements LabelService {
         );
     }
 }
+

@@ -80,4 +80,22 @@ class UserTest {
         assertNull(user.getPassword());
         assertFalse(user.isEmailVerified());
     }
+
+    // Verifies should default email verified to false in parameterized constructor.
+    @Test
+    void shouldDefaultEmailVerifiedToFalseInParameterizedConstructor() {
+        User user = new User("Utkarsh", "u@example.com", "pass");
+        assertFalse(user.isEmailVerified());
+    }
+
+    // Verifies should toggle email verified flag.
+    @Test
+    void shouldToggleEmailVerifiedFlag() {
+        User user = new User("Utkarsh", "u@example.com", "pass");
+        user.setEmailVerified(true);
+        assertTrue(user.isEmailVerified());
+        user.setEmailVerified(false);
+        assertFalse(user.isEmailVerified());
+    }
 }
+

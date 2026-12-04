@@ -1,5 +1,12 @@
 package com.fundoo.notes.service.impl;
 
+/*
+ * Class Name  : RedisAuthTokenStoreTest
+ * Description : Tests RedisAuthTokenStore behavior and contracts.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 import com.fundoo.notes.service.RedisService;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -30,6 +37,7 @@ class RedisAuthTokenStoreTest {
         store = new RedisAuthTokenStore(redisService, 86400L, 1800L);
     }
 
+    // Verifies saves and consumes verification token.
     @Test
     void savesAndConsumesVerificationToken() {
         when(redisService.get("AUTH:VERIFY:token"))
@@ -47,6 +55,7 @@ class RedisAuthTokenStoreTest {
         verify(redisService).delete("AUTH:VERIFY:token");
     }
 
+    // Verifies returns null for missing reset token.
     @Test
     void returnsNullForMissingResetToken() {
         String email = store.consumePasswordResetToken("missing");
@@ -55,6 +64,7 @@ class RedisAuthTokenStoreTest {
         verify(redisService, never()).delete("AUTH:RESET:missing");
     }
 
+    // Verifies saves password reset token with short expiry.
     @Test
     void savesPasswordResetTokenWithShortExpiry() {
         store.savePasswordResetToken("user@example.com", "reset-token");
@@ -66,6 +76,7 @@ class RedisAuthTokenStoreTest {
         );
     }
 
+    // Verifies denies and checks jwt.
     @Test
     void deniesAndChecksJwt() {
         when(redisService.exists("AUTH:DENY:jwt")).thenReturn(true);
@@ -83,4 +94,14 @@ class RedisAuthTokenStoreTest {
         when(redisService.exists("AUTH:DENY:other")).thenReturn(false);
         assertFalse(store.isJwtDenied("other"));
     }
+
+    // Verifies returns null and does not delete when verification token is missing.
+    @Test
+    void returnsNullAndDoesNotDeleteWhenVerificationTokenIsMissing() {
+        when(redisService.get("AUTH:VERIFY:missing")).thenReturn(null);
+
+        assertEquals(null, store.consumeVerificationToken("missing"));
+        verify(redisService, never()).delete("AUTH:VERIFY:missing");
+    }
 }
+

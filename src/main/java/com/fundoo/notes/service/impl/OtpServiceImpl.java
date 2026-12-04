@@ -27,10 +27,12 @@ public class OtpServiceImpl implements OtpService {
 
     private final SecureRandom secureRandom = new SecureRandom();
 
+    // Initializes OtpServiceImpl dependencies.
     public OtpServiceImpl(RedisService redisService) {
         this.redisService = redisService;
     }
 
+    // Handles generate otp.
     @Override
     public String generateOtp(String email) {
 
@@ -50,6 +52,7 @@ public class OtpServiceImpl implements OtpService {
         return otp;
     }
 
+    // Handles verify otp.
     @Override
     public boolean verifyOtp(String email, String otp) {
 
@@ -66,3 +69,4 @@ public class OtpServiceImpl implements OtpService {
         return true;
     }
 }
+

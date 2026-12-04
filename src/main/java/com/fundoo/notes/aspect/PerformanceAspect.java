@@ -22,6 +22,7 @@ public class PerformanceAspect {
     private static final Logger logger =
             LoggerFactory.getLogger(PerformanceAspect.class);
 
+    // Handles measure execution time.
     @Around("execution(* com.fundoo.notes.service..*(..))")
     public Object measureExecutionTime(
             ProceedingJoinPoint joinPoint) throws Throwable {
@@ -42,3 +43,4 @@ public class PerformanceAspect {
         }
     }
 }
+

@@ -12,5 +12,7 @@ import com.fundoo.notes.event.UserRegistrationEvent;
 
 public interface UserRegistrationEventPublisher {
 
+    // Handles publish.
     void publish(UserRegistrationEvent event);
 }
+

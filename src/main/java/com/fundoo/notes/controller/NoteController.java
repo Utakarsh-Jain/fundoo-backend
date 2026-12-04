@@ -53,6 +53,7 @@ public class NoteController {
         return ResponseEntity.ok(response);
     }
 
+    // Handles update note.
     @PutMapping("/{noteId}")
     public ResponseEntity<NoteResponseDto> updateNote(
             @PathVariable Long noteId,
@@ -65,6 +66,7 @@ public class NoteController {
         return ResponseEntity.ok(response);
     }
 
+    // Handles restore note.
     @PatchMapping("/{noteId}/restore")
     public ResponseEntity<NoteResponseDto> restoreNote(
             @PathVariable Long noteId,
@@ -75,6 +77,7 @@ public class NoteController {
         return ResponseEntity.ok(response);
     }
 
+    // Handles permanently delete note.
     @DeleteMapping("/{noteId}")
     public ResponseEntity<Void> permanentlyDeleteNote(
             @PathVariable Long noteId,
@@ -118,3 +121,4 @@ public class NoteController {
         return ResponseEntity.ok(response);
     }
 }
+

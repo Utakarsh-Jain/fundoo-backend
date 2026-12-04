@@ -19,11 +19,14 @@ public class ReminderUpdateRequestDto {
     @Future(message = "Reminder time must be in the future")
     private LocalDateTime reminderTime;
 
+    // Handles get reminder time.
     public LocalDateTime getReminderTime() {
         return reminderTime;
     }
 
+    // Handles set reminder time.
     public void setReminderTime(LocalDateTime reminderTime) {
         this.reminderTime = reminderTime;
     }
 }
+

@@ -19,6 +19,7 @@ public interface NoteService {
     // Creates a note for the authenticated user.
     NoteResponseDto createNote(NoteRequestDto requestDto, String token);
 
+    // Handles update note.
     NoteResponseDto updateNote(
             Long noteId,
             NoteRequestDto requestDto,
@@ -27,8 +28,10 @@ public interface NoteService {
     // Retrieves all notes belonging to the authenticated user.
     List<NoteResponseDto> getAllNotes(String token);
 
+    // Handles restore note.
     NoteResponseDto restoreNote(Long noteId, String token);
 
+    // Handles permanently delete note.
     void permanentlyDeleteNote(Long noteId, String token);
 
     // Toggles the pin status of an authenticated user's note.
@@ -40,3 +43,4 @@ public interface NoteService {
     // Toggles the trash status of an authenticated user's note.
     NoteResponseDto toggleTrash(Long noteId, String token);
 }
+

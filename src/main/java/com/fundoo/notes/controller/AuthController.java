@@ -15,16 +15,26 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
+/*
+ * Class Name  : AuthController
+ * Description : Exposes authentication endpoints for email verification,
+ *               password reset, and logout.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
     private final AuthService authService;
 
+    // Constructor injection of AuthService.
     public AuthController(AuthService authService) {
         this.authService = authService;
     }
 
+    // Resends the email verification link to the user.
     @PostMapping("/verify-email/resend")
     public ResponseEntity<Map<String, String>> resendVerificationEmail(
             @Valid @RequestBody EmailRequestDto request) {
@@ -36,6 +46,7 @@ public class AuthController {
         ));
     }
 
+    // Handles verify email.
     @PostMapping("/verify-email")
     public ResponseEntity<Map<String, String>> verifyEmail(
             @Valid @RequestBody VerifyEmailRequestDto request) {
@@ -46,6 +57,7 @@ public class AuthController {
         ));
     }
 
+    // Handles forgot password.
     @PostMapping("/forgot-password")
     public ResponseEntity<Map<String, String>> forgotPassword(
             @Valid @RequestBody EmailRequestDto request) {
@@ -57,6 +69,7 @@ public class AuthController {
         ));
     }
 
+    // Handles reset password.
     @PostMapping("/reset-password")
     public ResponseEntity<Map<String, String>> resetPassword(
             @Valid @RequestBody PasswordResetRequestDto request) {
@@ -70,6 +83,7 @@ public class AuthController {
         ));
     }
 
+    // Handles logout.
     @PostMapping("/logout")
     public ResponseEntity<Map<String, String>> logout(
             @RequestHeader(value = "Authorization", required = false)
@@ -81,3 +95,4 @@ public class AuthController {
         ));
     }
 }
+

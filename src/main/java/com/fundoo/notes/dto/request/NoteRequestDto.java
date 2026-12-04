@@ -18,27 +18,34 @@ public class NoteRequestDto {
 
     private String description;
 
+    // Initializes NoteRequestDto dependencies.
     public NoteRequestDto() {
     }
 
+    // Initializes NoteRequestDto dependencies.
     public NoteRequestDto(String title, String description) {
         this.title = title;
         this.description = description;
     }
 
+    // Handles get title.
     public String getTitle() {
         return title;
     }
 
+    // Handles set title.
     public void setTitle(String title) {
         this.title = title;
     }
 
+    // Handles get description.
     public String getDescription() {
         return description;
     }
 
+    // Handles set description.
     public void setDescription(String description) {
         this.description = description;
     }
 }
+

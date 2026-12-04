@@ -24,6 +24,7 @@ public class RedisController {
     private final RedisService redisService;
     private final OtpService otpService;
 
+    // Initializes RedisController dependencies.
     public RedisController(
             RedisService redisService,
             OtpService otpService) {
@@ -32,6 +33,7 @@ public class RedisController {
         this.otpService = otpService;
     }
 
+    // Handles save.
     @PostMapping("/save")
     public ResponseEntity<Map<String, String>> save(
             @RequestParam String key,
@@ -44,6 +46,7 @@ public class RedisController {
         );
     }
 
+    // Handles get.
     @GetMapping("/get/{key}")
     public ResponseEntity<Map<String, Object>> get(
             @PathVariable String key) {
@@ -57,6 +60,7 @@ public class RedisController {
         return ResponseEntity.ok(Map.of("key", key, "value", value));
     }
 
+    // Handles delete.
     @DeleteMapping("/delete/{key}")
     public ResponseEntity<Map<String, String>> delete(
             @PathVariable String key) {
@@ -68,6 +72,7 @@ public class RedisController {
         );
     }
 
+    // Handles generate otp.
     @PostMapping("/otp/generate")
     public ResponseEntity<Map<String, String>> generateOtp(
             @RequestParam String email) {
@@ -79,6 +84,7 @@ public class RedisController {
         );
     }
 
+    // Handles verify otp.
     @PostMapping("/otp/verify")
     public ResponseEntity<Map<String, String>> verifyOtp(
             @RequestParam String email,
@@ -97,3 +103,4 @@ public class RedisController {
         );
     }
 }
+

@@ -17,6 +17,13 @@ import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.util.UUID;
 
+/*
+ * Class Name  : AuthServiceImpl
+ * Description : Implements email verification, password reset, and logout logic.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 @Service
 public class AuthServiceImpl implements AuthService {
 
@@ -30,6 +37,7 @@ public class AuthServiceImpl implements AuthService {
     private final EmailService emailService;
     private final Duration tokenValidity;
 
+    // Initializes AuthServiceImpl dependencies.
     public AuthServiceImpl(
             UserRepository userRepository,
             PasswordService passwordService,
@@ -46,6 +54,7 @@ public class AuthServiceImpl implements AuthService {
         this.tokenValidity = Duration.ofMillis(tokenValidityMillis);
     }
 
+    // Handles send verification email.
     @Override
     public void sendVerificationEmail(String email) {
         User user = userRepository.findByEmail(email).orElse(null);
@@ -59,6 +68,7 @@ public class AuthServiceImpl implements AuthService {
         logger.info("Verification email prepared for user ID: {}", user.getId());
     }
 
+    // Handles verify email.
     @Override
     public void verifyEmail(String token) {
         String email = authTokenStore.consumeVerificationToken(token);
@@ -76,6 +86,7 @@ public class AuthServiceImpl implements AuthService {
         logger.info("Email verified for user ID: {}", user.getId());
     }
 
+    // Handles request password reset.
     @Override
     public void requestPasswordReset(String email) {
         User user = userRepository.findByEmail(email).orElse(null);
@@ -89,6 +100,7 @@ public class AuthServiceImpl implements AuthService {
         logger.info("Password reset email prepared for user ID: {}", user.getId());
     }
 
+    // Handles reset password.
     @Override
     public void resetPassword(String token, String newPassword) {
         String email = authTokenStore.consumePasswordResetToken(token);
@@ -106,6 +118,7 @@ public class AuthServiceImpl implements AuthService {
         logger.info("Password reset for user ID: {}", user.getId());
     }
 
+    // Handles logout.
     @Override
     public void logout(String authorizationHeader) {
         String token = extractBearerToken(authorizationHeader);
@@ -117,6 +130,7 @@ public class AuthServiceImpl implements AuthService {
         logger.info("Token invalidated during logout");
     }
 
+    // Handles extract bearer token.
     private String extractBearerToken(String authorizationHeader) {
         if (authorizationHeader == null
                 || !authorizationHeader.startsWith("Bearer ")) {
@@ -128,3 +142,4 @@ public class AuthServiceImpl implements AuthService {
         return token.isEmpty() ? null : token;
     }
 }
+

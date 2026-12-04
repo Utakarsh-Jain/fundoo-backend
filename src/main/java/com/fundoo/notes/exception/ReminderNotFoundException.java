@@ -10,7 +10,9 @@ package com.fundoo.notes.exception;
 
 public class ReminderNotFoundException extends RuntimeException {
 
+    // Initializes ReminderNotFoundException dependencies.
     public ReminderNotFoundException(String message) {
         super(message);
     }
 }
+

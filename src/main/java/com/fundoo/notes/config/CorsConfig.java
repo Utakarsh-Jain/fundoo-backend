@@ -22,6 +22,7 @@ public class CorsConfig {
     public WebMvcConfigurer corsConfigurer() {
         return new WebMvcConfigurer() {
 
+            // Handles add cors mappings.
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")
@@ -40,3 +41,4 @@ public class CorsConfig {
         };
     }
 }
+

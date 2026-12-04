@@ -242,6 +242,7 @@ class UserServiceImplTest {
         verify(tokenService, never()).generateToken(anyString());
     }
 
+    // Verifies should reject login when email is not verified.
     @Test
     void shouldRejectLoginWhenEmailIsNotVerified() {
 
@@ -312,3 +313,4 @@ class UserServiceImplTest {
         verify(userRepository, never()).findByEmail(anyString());
     }
 }
+

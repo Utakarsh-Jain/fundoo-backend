@@ -22,11 +22,13 @@ public class PasswordServiceImpl implements PasswordService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    // Handles encode password.
     @Override
     public String encodePassword(String rawPassword) {
         return passwordEncoder.encode(rawPassword);
     }
 
+    // Handles matches password.
     @Override
     public boolean matchesPassword(
             String rawPassword, String encodedPassword) {
@@ -34,3 +36,4 @@ public class PasswordServiceImpl implements PasswordService {
         return passwordEncoder.matches(rawPassword, encodedPassword);
     }
 }
+

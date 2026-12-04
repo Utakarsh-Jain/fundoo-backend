@@ -27,6 +27,7 @@ public class ReminderController {
 
     private final ReminderService reminderService;
 
+    // Initializes ReminderController dependencies.
     public ReminderController(ReminderService reminderService) {
         this.reminderService = reminderService;
     }
@@ -75,3 +76,4 @@ public class ReminderController {
         return ResponseEntity.noContent().build();
     }
 }
+

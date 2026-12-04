@@ -42,6 +42,7 @@ public class JwtTokenService implements TokenService {
         this.authTokenStore = authTokenStore;
     }
 
+    // Handles generate token.
     @Override
     public String generateToken(String subject) {
 
@@ -59,6 +60,7 @@ public class JwtTokenService implements TokenService {
                 .compact();
     }
 
+    // Handles extract subject.
     @Override
     public String extractSubject(String token) {
 
@@ -72,6 +74,7 @@ public class JwtTokenService implements TokenService {
         return claims.getSubject();
     }
 
+    // Handles is token valid.
     @Override
     public boolean isTokenValid(String token) {
 
@@ -82,6 +85,7 @@ public class JwtTokenService implements TokenService {
         }
 
         try {
+            // Handles extract subject.
             extractSubject(token);
             return true;
         } catch (JwtException | IllegalArgumentException exception) {
@@ -89,3 +93,4 @@ public class JwtTokenService implements TokenService {
         }
     }
 }
+

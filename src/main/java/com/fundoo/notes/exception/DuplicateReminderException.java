@@ -10,7 +10,9 @@ package com.fundoo.notes.exception;
 
 public class DuplicateReminderException extends RuntimeException {
 
+    // Initializes DuplicateReminderException dependencies.
     public DuplicateReminderException(String message) {
         super(message);
     }
 }
+

@@ -18,12 +18,21 @@ import org.springframework.transaction.PlatformTransactionManager;
 
 import java.util.List;
 
+/*
+ * Class Name  : BatchConfig
+ * Description : Configures Spring Batch reader, processor, writer,
+ *               step, and job for sample note processing.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 @Configuration
 public class BatchConfig {
 
     private static final Logger logger =
             LoggerFactory.getLogger(BatchConfig.class);
 
+    // Handles item reader.
     @Bean
     public ItemReader<String> itemReader() {
         return new ListItemReader<>(List.of(
@@ -35,6 +44,7 @@ public class BatchConfig {
         ));
     }
 
+    // Handles item processor.
     @Bean
     public ItemProcessor<String, String> itemProcessor() {
         return item -> {
@@ -43,6 +53,7 @@ public class BatchConfig {
         };
     }
 
+    // Handles item writer.
     @Bean
     public ItemWriter<String> itemWriter() {
         return chunk -> {
@@ -52,6 +63,7 @@ public class BatchConfig {
         };
     }
 
+    // Handles note processing step.
     @Bean
     public Step noteProcessingStep(
             JobRepository jobRepository,
@@ -68,6 +80,7 @@ public class BatchConfig {
                 .build();
     }
 
+    // Handles note processing job.
     @Bean
     public Job noteProcessingJob(
             JobRepository jobRepository,
@@ -78,3 +91,4 @@ public class BatchConfig {
                 .build();
     }
 }
+

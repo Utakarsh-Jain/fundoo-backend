@@ -24,10 +24,12 @@ public class UserRegistrationEventConsumer {
 
     private final ObjectMapper objectMapper;
 
+    // Initializes UserRegistrationEventConsumer dependencies.
     public UserRegistrationEventConsumer(ObjectMapper objectMapper) {
         this.objectMapper = objectMapper;
     }
 
+    // Handles consume.
     @JmsListener(destination = "${app.jms.user-registration-queue}")
     public void consume(String message) {
 
@@ -51,3 +53,4 @@ public class UserRegistrationEventConsumer {
         }
     }
 }
+

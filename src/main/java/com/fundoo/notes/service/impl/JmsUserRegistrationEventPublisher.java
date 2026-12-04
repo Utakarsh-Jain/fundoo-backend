@@ -25,6 +25,7 @@ public class JmsUserRegistrationEventPublisher
     private final ObjectMapper objectMapper;
     private final String registrationQueue;
 
+    // Initializes JmsUserRegistrationEventPublisher dependencies.
     public JmsUserRegistrationEventPublisher(
             JmsTemplate jmsTemplate,
             ObjectMapper objectMapper,
@@ -35,6 +36,7 @@ public class JmsUserRegistrationEventPublisher
         this.registrationQueue = registrationQueue;
     }
 
+    // Handles publish.
     @Override
     public void publish(UserRegistrationEvent event) {
 
@@ -51,3 +53,4 @@ public class JmsUserRegistrationEventPublisher
         }
     }
 }
+

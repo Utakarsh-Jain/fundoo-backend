@@ -66,4 +66,14 @@ class ResponseDtoTest {
         assertEquals("new-token", dto.getToken());
         assertEquals("Authentication successful", dto.getMessage());
     }
+
+    // Verifies should create user profile response successfully.
+    @Test
+    void shouldCreateUserProfileResponseSuccessfully() {
+        UserProfileResponseDto dto = new UserProfileResponseDto("Utakarsh", "utakarsh@example.com");
+
+        assertEquals("Utakarsh", dto.getFirstName());
+        assertEquals("utakarsh@example.com", dto.getEmail());
+    }
 }
+

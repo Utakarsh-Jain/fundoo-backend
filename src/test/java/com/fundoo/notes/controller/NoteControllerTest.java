@@ -167,6 +167,7 @@ class NoteControllerTest {
         verify(noteService).toggleTrash(10L, "Bearer sample.jwt.token");
     }
 
+    // Verifies should return ok when note is updated.
     @Test
     void shouldReturnOkWhenNoteIsUpdated() {
 
@@ -198,6 +199,7 @@ class NoteControllerTest {
         );
     }
 
+    // Verifies should return ok when note is restored.
     @Test
     void shouldReturnOkWhenNoteIsRestored() {
 
@@ -215,6 +217,7 @@ class NoteControllerTest {
         verify(noteService).restoreNote(10L, "Bearer sample.jwt.token");
     }
 
+    // Verifies should return no content when note is permanently deleted.
     @Test
     void shouldReturnNoContentWhenNoteIsPermanentlyDeleted() {
 
@@ -233,3 +236,4 @@ class NoteControllerTest {
     }
 
 }
+

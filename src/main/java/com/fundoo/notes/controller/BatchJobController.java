@@ -10,6 +10,14 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
+/*
+ * Class Name  : BatchJobController
+ * Description : Exposes endpoint to trigger the Spring Batch
+ *               note processing job.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 @RestController
 @RequestMapping("/api/batch")
 public class BatchJobController {
@@ -17,6 +25,7 @@ public class BatchJobController {
     private final JobLauncher jobLauncher;
     private final Job noteProcessingJob;
 
+    // Constructor injection of JobLauncher and noteProcessingJob.
     public BatchJobController(
             JobLauncher jobLauncher,
             Job noteProcessingJob) {
@@ -24,6 +33,7 @@ public class BatchJobController {
         this.noteProcessingJob = noteProcessingJob;
     }
 
+    // Launches the note processing batch job and returns execution details.
     @PostMapping("/run")
     public ResponseEntity<Map<String, Object>> runBatchJob()
             throws Exception {

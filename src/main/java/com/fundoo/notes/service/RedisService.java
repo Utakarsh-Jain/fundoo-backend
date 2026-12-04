@@ -13,13 +13,19 @@ import java.util.concurrent.TimeUnit;
 
 public interface RedisService {
 
+    // Handles save.
     void save(String key, Object value, Duration duration);
 
+    // Handles get.
     Object get(String key);
 
+    // Handles delete.
     void delete(String key);
 
+    // Handles exists.
     boolean exists(String key);
 
+    // Handles set expiry.
     void setExpiry(String key, long timeout, TimeUnit unit);
 }
+
