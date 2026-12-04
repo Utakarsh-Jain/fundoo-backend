@@ -34,6 +34,7 @@ class UserControllerTest {
     @InjectMocks
     private UserController userController;
 
+    // Verifies should return created when registration succeeds.
     @Test
     void shouldReturnCreatedWhenRegistrationSucceeds() {
 
@@ -54,6 +55,7 @@ class UserControllerTest {
         assertEquals(1L, result.getBody().getId());
     }
 
+    // Verifies should return ok when login succeeds.
     @Test
     void shouldReturnOkWhenLoginSucceeds() {
 
@@ -74,6 +76,7 @@ class UserControllerTest {
         assertEquals("sample.jwt.token", result.getBody().getToken());
     }
 
+    // Verifies should return ok when profile fetched.
     @Test
     void shouldReturnOkWhenProfileFetched() {
 
@@ -95,4 +98,39 @@ class UserControllerTest {
         assertEquals("utakarsh@example.com", result.getBody().getEmail());
         verify(userService).getProfile(token);
     }
+
+    // Verifies should delegate register request to service.
+    @Test
+    void shouldDelegateRegisterRequestToService() {
+        UserRegisterRequestDto request = new UserRegisterRequestDto();
+        request.setFirstName("Utkarsh");
+        request.setEmail("utkarsh@example.com");
+        request.setPassword("Password123");
+
+        when(userService.register(request))
+                .thenReturn(new UserResponseDto(2L, "Utkarsh", "utkarsh@example.com"));
+
+        ResponseEntity<UserResponseDto> result = userController.register(request);
+
+        assertEquals(HttpStatus.CREATED, result.getStatusCode());
+        verify(userService).register(request);
+    }
+
+    // Verifies should delegate login request to service.
+    @Test
+    void shouldDelegateLoginRequestToService() {
+        LoginRequestDto request = new LoginRequestDto();
+        request.setEmail("utkarsh@example.com");
+        request.setPassword("Password123");
+
+        when(userService.login(request))
+                .thenReturn(new LoginResponseDto("jwt-token", "Login successful"));
+
+        ResponseEntity<LoginResponseDto> result = userController.login(request);
+
+        assertEquals(HttpStatus.OK, result.getStatusCode());
+        assertEquals("Login successful", result.getBody().getMessage());
+        verify(userService).login(request);
+    }
 }
+

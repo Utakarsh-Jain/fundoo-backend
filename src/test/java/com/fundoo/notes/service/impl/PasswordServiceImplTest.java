@@ -24,6 +24,7 @@ class PasswordServiceImplTest {
         passwordService = new PasswordServiceImpl(encoder);
     }
 
+    // Verifies should encode password successfully.
     @Test
     void shouldEncodePasswordSuccessfully() {
 
@@ -36,6 +37,7 @@ class PasswordServiceImplTest {
         assertNotEquals(rawPassword, encodedPassword);
     }
 
+    // Verifies should match correct password.
     @Test
     void shouldMatchCorrectPassword() {
 
@@ -51,6 +53,7 @@ class PasswordServiceImplTest {
         );
     }
 
+    // Verifies should reject incorrect password.
     @Test
     void shouldRejectIncorrectPassword() {
 
@@ -64,6 +67,7 @@ class PasswordServiceImplTest {
         );
     }
 
+    // Verifies should generate different hashes for same password.
     @Test
     void shouldGenerateDifferentHashesForSamePassword() {
 
@@ -83,4 +87,13 @@ class PasswordServiceImplTest {
                 "Password123", secondHash
         ));
     }
+
+    // Verifies should handle special characters in password.
+    @Test
+    void shouldHandleSpecialCharactersInPassword() {
+        String special = "P@ssw0rd!#$%^&*";
+        String encoded = passwordService.encodePassword(special);
+        assertTrue(passwordService.matchesPassword(special, encoded));
+    }
 }
+

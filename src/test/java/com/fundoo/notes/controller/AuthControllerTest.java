@@ -1,5 +1,12 @@
 package com.fundoo.notes.controller;
 
+/*
+ * Class Name  : AuthControllerTest
+ * Description : Tests AuthController behavior and contracts.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fundoo.notes.dto.request.EmailRequestDto;
 import com.fundoo.notes.dto.request.PasswordResetRequestDto;
@@ -36,6 +43,7 @@ class AuthControllerTest {
                 .build();
     }
 
+    // Verifies resends verification email.
     @Test
     void resendsVerificationEmail() throws Exception {
         EmailRequestDto request = new EmailRequestDto();
@@ -50,6 +58,7 @@ class AuthControllerTest {
         verify(authService).sendVerificationEmail("user@example.com");
     }
 
+    // Verifies verifies email.
     @Test
     void verifiesEmail() throws Exception {
         VerifyEmailRequestDto request = new VerifyEmailRequestDto();
@@ -65,6 +74,7 @@ class AuthControllerTest {
         verify(authService).verifyEmail("verify-token");
     }
 
+    // Verifies requests password reset.
     @Test
     void requestsPasswordReset() throws Exception {
         EmailRequestDto request = new EmailRequestDto();
@@ -78,6 +88,7 @@ class AuthControllerTest {
         verify(authService).requestPasswordReset("user@example.com");
     }
 
+    // Verifies resets password.
     @Test
     void resetsPassword() throws Exception {
         PasswordResetRequestDto request = new PasswordResetRequestDto();
@@ -92,6 +103,7 @@ class AuthControllerTest {
         verify(authService).resetPassword("reset-token", "NewPassword123");
     }
 
+    // Verifies logs out with authorization header.
     @Test
     void logsOutWithAuthorizationHeader() throws Exception {
         mockMvc.perform(post("/api/auth/logout")
@@ -101,3 +113,4 @@ class AuthControllerTest {
         verify(authService).logout("Bearer jwt-token");
     }
 }
+

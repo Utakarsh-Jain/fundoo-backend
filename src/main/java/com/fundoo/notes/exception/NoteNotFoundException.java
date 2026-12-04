@@ -11,7 +11,9 @@ package com.fundoo.notes.exception;
 
 public class NoteNotFoundException extends RuntimeException {
 
+    // Initializes NoteNotFoundException dependencies.
     public NoteNotFoundException(String message) {
         super(message);
     }
 }
+

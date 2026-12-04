@@ -30,44 +30,55 @@ public class Reminder {
     @JoinColumn(name = "note_id", nullable = false)
     private Note note;
 
+    // Initializes Reminder dependencies.
     public Reminder() {
     }
 
+    // Initializes Reminder dependencies.
     public Reminder(Note note, User user, LocalDateTime reminderTime) {
         this.note = note;
         this.user = user;
         this.reminderTime = reminderTime;
     }
 
+    // Handles get id.
     public Long getId() {
         return id;
     }
 
+    // Handles set id.
     public void setId(Long id) {
         this.id = id;
     }
 
+    // Handles get reminder time.
     public LocalDateTime getReminderTime() {
         return reminderTime;
     }
 
+    // Handles set reminder time.
     public void setReminderTime(LocalDateTime reminderTime) {
         this.reminderTime = reminderTime;
     }
 
+    // Handles get user.
     public User getUser() {
         return user;
     }
 
+    // Handles set user.
     public void setUser(User user) {
         this.user = user;
     }
 
+    // Handles get note.
     public Note getNote() {
         return note;
     }
 
+    // Handles set note.
     public void setNote(Note note) {
         this.note = note;
     }
 }
+

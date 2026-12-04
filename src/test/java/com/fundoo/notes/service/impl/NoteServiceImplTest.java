@@ -476,6 +476,7 @@ class NoteServiceImplTest {
         verify(noteRepository, never()).save(any(Note.class));
     }
 
+    // Verifies should update note successfully.
     @Test
     void shouldUpdateNoteSuccessfully() {
 
@@ -493,6 +494,7 @@ class NoteServiceImplTest {
         verify(noteRepository).save(note);
     }
 
+    // Verifies should restore trashed note explicitly.
     @Test
     void shouldRestoreTrashedNoteExplicitly() {
 
@@ -506,6 +508,7 @@ class NoteServiceImplTest {
         verify(noteRepository).save(note);
     }
 
+    // Verifies should permanently delete note and its reminder.
     @Test
     void shouldPermanentlyDeleteNoteAndItsReminder() {
 
@@ -543,3 +546,4 @@ class NoteServiceImplTest {
         verify(noteRepository).delete(note);
     }
 }
+

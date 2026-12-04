@@ -38,6 +38,7 @@ public class ExcelImportController {
     private final TokenService tokenService;
     private final UserRepository userRepository;
 
+    // Initializes ExcelImportController dependencies.
     public ExcelImportController(
             JobLauncher jobLauncher,
             @Qualifier("excelNoteImportJob") Job excelNoteImportJob,
@@ -50,6 +51,7 @@ public class ExcelImportController {
         this.userRepository = userRepository;
     }
 
+    // Handles import notes.
     @PostMapping("/import/notes")
     public ResponseEntity<Map<String, Object>> importNotes(
             @RequestHeader("Authorization") String authorization,
@@ -111,3 +113,4 @@ public class ExcelImportController {
         }
     }
 }
+

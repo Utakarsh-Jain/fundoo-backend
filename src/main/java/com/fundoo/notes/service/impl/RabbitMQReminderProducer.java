@@ -22,6 +22,7 @@ public class RabbitMQReminderProducer implements ReminderEventPublisher {
     private final String exchange;
     private final String routingKey;
 
+    // Initializes RabbitMQReminderProducer dependencies.
     public RabbitMQReminderProducer(
             RabbitTemplate rabbitTemplate,
             @Value("${app.rabbitmq.reminder-exchange}") String exchange,
@@ -32,8 +33,10 @@ public class RabbitMQReminderProducer implements ReminderEventPublisher {
         this.routingKey = routingKey;
     }
 
+    // Handles publish.
     @Override
     public void publish(ReminderEvent event) {
         rabbitTemplate.convertAndSend(exchange, routingKey, event);
     }
 }
+

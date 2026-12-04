@@ -36,6 +36,7 @@ class JwtTokenServiceTest {
         tokenService = new JwtTokenService(testSecret, 60000, authTokenStore);
     }
 
+    // Verifies should generate token successfully.
     @Test
     void shouldGenerateTokenSuccessfully() {
 
@@ -46,6 +47,7 @@ class JwtTokenServiceTest {
         assertFalse(token.isBlank());
     }
 
+    // Verifies should extract subject from token.
     @Test
     void shouldExtractSubjectFromToken() {
 
@@ -57,6 +59,7 @@ class JwtTokenServiceTest {
         assertEquals("user@example.com", subject);
     }
 
+    // Verifies should validate correct token.
     @Test
     void shouldValidateCorrectToken() {
 
@@ -66,12 +69,14 @@ class JwtTokenServiceTest {
         assertTrue(tokenService.isTokenValid(token));
     }
 
+    // Verifies should reject invalid token.
     @Test
     void shouldRejectInvalidToken() {
 
         assertFalse(tokenService.isTokenValid("invalid.token.value"));
     }
 
+    // Verifies should reject expired token.
     @Test
     void shouldRejectExpiredToken() {
 
@@ -84,6 +89,7 @@ class JwtTokenServiceTest {
         assertFalse(expiredTokenService.isTokenValid(expiredToken));
     }
 
+    // Verifies should reject denied token.
     @Test
     void shouldRejectDeniedToken() {
         String token = tokenService.generateToken("user@example.com");
@@ -92,3 +98,4 @@ class JwtTokenServiceTest {
         assertFalse(tokenService.isTokenValid(token));
     }
 }
+

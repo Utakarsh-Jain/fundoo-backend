@@ -21,9 +21,11 @@ public class ApiErrorResponseDto {
     private String path;
     private Map<String, String> validationErrors;
 
+    // Initializes ApiErrorResponseDto dependencies.
     public ApiErrorResponseDto() {
     }
 
+    // Initializes ApiErrorResponseDto dependencies.
     public ApiErrorResponseDto(
             LocalDateTime timestamp,
             int status,
@@ -45,6 +47,7 @@ public class ApiErrorResponseDto {
         return timestamp;
     }
 
+    // Handles set timestamp.
     public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;
     }
@@ -54,6 +57,7 @@ public class ApiErrorResponseDto {
         return status;
     }
 
+    // Handles set status.
     public void setStatus(int status) {
         this.status = status;
     }
@@ -63,6 +67,7 @@ public class ApiErrorResponseDto {
         return error;
     }
 
+    // Handles set error.
     public void setError(String error) {
         this.error = error;
     }
@@ -72,6 +77,7 @@ public class ApiErrorResponseDto {
         return message;
     }
 
+    // Handles set message.
     public void setMessage(String message) {
         this.message = message;
     }
@@ -81,6 +87,7 @@ public class ApiErrorResponseDto {
         return path;
     }
 
+    // Handles set path.
     public void setPath(String path) {
         this.path = path;
     }
@@ -90,6 +97,7 @@ public class ApiErrorResponseDto {
         return validationErrors;
     }
 
+    // Handles set validation errors.
     public void setValidationErrors(Map<String, String> validationErrors) {
         this.validationErrors = validationErrors;
     }

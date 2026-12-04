@@ -23,6 +23,7 @@ public class LoggingAspect {
     private static final Logger logger =
             LoggerFactory.getLogger(LoggingAspect.class);
 
+    // Handles log before method.
     @Before("execution(* com.fundoo.notes.service..*(..))")
     public void logBeforeMethod(JoinPoint joinPoint) {
 
@@ -32,6 +33,7 @@ public class LoggingAspect {
         );
     }
 
+    // Handles log after method.
     @After("execution(* com.fundoo.notes.service..*(..))")
     public void logAfterMethod(JoinPoint joinPoint) {
 
@@ -41,3 +43,4 @@ public class LoggingAspect {
         );
     }
 }
+

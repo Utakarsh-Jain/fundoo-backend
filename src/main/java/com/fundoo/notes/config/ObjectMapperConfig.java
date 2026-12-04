@@ -15,8 +15,10 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class ObjectMapperConfig {
 
+    // Handles object mapper.
     @Bean
     public ObjectMapper objectMapper() {
         return new ObjectMapper();
     }
 }
+

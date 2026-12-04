@@ -42,6 +42,7 @@ public class UserServiceImpl implements UserService {
     private final UserRegistrationEventPublisher eventPublisher;
     private final AuthService authService;
 
+    // Initializes UserServiceImpl dependencies.
     public UserServiceImpl(
             UserRepository userRepository,
             PasswordService passwordService,
@@ -56,6 +57,7 @@ public class UserServiceImpl implements UserService {
         this.authService = authService;
     }
 
+    // Handles register.
     @Override
     public UserResponseDto register(UserRegisterRequestDto requestDto) {
 
@@ -100,6 +102,7 @@ public class UserServiceImpl implements UserService {
         );
     }
 
+    // Handles login.
     @Override
     public LoginResponseDto login(LoginRequestDto requestDto) {
 
@@ -140,6 +143,7 @@ public class UserServiceImpl implements UserService {
         return new LoginResponseDto(token, "Login successful");
     }
 
+    // Handles get profile.
     @Override
     public UserProfileResponseDto getProfile(String token) {
 
@@ -153,6 +157,7 @@ public class UserServiceImpl implements UserService {
         );
     }
 
+    // Handles find user from token.
     private User findUserFromToken(String token) {
 
         if (token == null || token.isBlank()) {
@@ -177,3 +182,4 @@ public class UserServiceImpl implements UserService {
                         "User associated with token not found"));
     }
 }
+

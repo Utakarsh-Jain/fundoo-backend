@@ -43,6 +43,7 @@ public class ExcelNoteImportConfig {
     private static final Logger logger =
             LoggerFactory.getLogger(ExcelNoteImportConfig.class);
 
+    // Handles excel note reader.
     @Bean
     @StepScope
     public ItemReader<NoteExcelRow> excelNoteReader(
@@ -81,6 +82,7 @@ public class ExcelNoteImportConfig {
         };
     }
 
+    // Handles excel note processor.
     @Bean
     @StepScope
     public ItemProcessor<NoteExcelRow, Note> excelNoteProcessor(
@@ -111,6 +113,7 @@ public class ExcelNoteImportConfig {
         };
     }
 
+    // Handles excel note writer.
     @Bean
     public ItemWriter<Note> excelNoteWriter(
             NoteRepository noteRepository) {
@@ -125,6 +128,7 @@ public class ExcelNoteImportConfig {
         };
     }
 
+    // Handles excel note import step.
     @Bean
     public Step excelNoteImportStep(
             JobRepository jobRepository,
@@ -141,6 +145,7 @@ public class ExcelNoteImportConfig {
                 .build();
     }
 
+    // Handles excel note import job.
     @Bean
     public Job excelNoteImportJob(
             JobRepository jobRepository,
@@ -151,3 +156,4 @@ public class ExcelNoteImportConfig {
                 .build();
     }
 }
+

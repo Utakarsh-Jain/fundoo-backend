@@ -78,4 +78,24 @@ class NoteTest {
         assertFalse(note.isArchived());
         assertFalse(note.isTrashed());
     }
+
+    // Verifies should initialize empty labels set.
+    @Test
+    void shouldInitializeEmptyLabelsSet() {
+        Note note = new Note();
+        assertNotNull(note.getLabels());
+        assertTrue(note.getLabels().isEmpty());
+    }
+
+    // Verifies should update labels set.
+    @Test
+    void shouldUpdateLabelsSet() {
+        Note note = new Note();
+        User user = new User("Utkarsh", "u@example.com", "pass");
+        Label label = new Label("Work", user);
+        note.setLabels(java.util.Set.of(label));
+        assertEquals(1, note.getLabels().size());
+        assertTrue(note.getLabels().contains(label));
+    }
 }
+

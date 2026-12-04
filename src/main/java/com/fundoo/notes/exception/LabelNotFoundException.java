@@ -10,7 +10,9 @@ package com.fundoo.notes.exception;
 
 public class LabelNotFoundException extends RuntimeException {
 
+    // Initializes LabelNotFoundException dependencies.
     public LabelNotFoundException(String message) {
         super(message);
     }
 }
+

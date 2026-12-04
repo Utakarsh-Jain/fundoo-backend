@@ -1,5 +1,12 @@
 package com.fundoo.notes.service.impl;
 
+/*
+ * Class Name  : ReminderServiceImplTest
+ * Description : Tests ReminderServiceImpl behavior and contracts.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 import com.fundoo.notes.dto.request.ReminderRequestDto;
 import com.fundoo.notes.dto.request.ReminderUpdateRequestDto;
 import com.fundoo.notes.dto.response.ReminderResponseDto;
@@ -95,6 +102,7 @@ class ReminderServiceImplTest {
         return reminder;
     }
 
+    // Verifies create reminder persists and publishes event.
     @Test
     void createReminderPersistsAndPublishesEvent() {
         mockAuthenticatedUser();
@@ -119,6 +127,7 @@ class ReminderServiceImplTest {
         verify(eventPublisher).publish(any(ReminderEvent.class));
     }
 
+    // Verifies create reminder rejects duplicate for same note.
     @Test
     void createReminderRejectsDuplicateForSameNote() {
         mockAuthenticatedUser();
@@ -134,6 +143,7 @@ class ReminderServiceImplTest {
         verify(reminderRepository, never()).save(any(Reminder.class));
     }
 
+    // Verifies create reminder rejects note owned by another user.
     @Test
     void createReminderRejectsNoteOwnedByAnotherUser() {
         mockAuthenticatedUser();
@@ -147,6 +157,7 @@ class ReminderServiceImplTest {
         verify(reminderRepository, never()).save(any(Reminder.class));
     }
 
+    // Verifies get all reminders maps user reminders.
     @Test
     void getAllRemindersMapsUserReminders() {
         mockAuthenticatedUser();
@@ -162,6 +173,7 @@ class ReminderServiceImplTest {
         assertEquals(reminderTime, result.get(0).getReminderTime());
     }
 
+    // Verifies update reminder changes time and publishes event.
     @Test
     void updateReminderChangesTimeAndPublishesEvent() {
         mockAuthenticatedUser();
@@ -179,6 +191,7 @@ class ReminderServiceImplTest {
         verify(eventPublisher).publish(any(ReminderEvent.class));
     }
 
+    // Verifies update reminder rejects reminder owned by another user.
     @Test
     void updateReminderRejectsReminderOwnedByAnotherUser() {
         mockAuthenticatedUser();
@@ -193,6 +206,7 @@ class ReminderServiceImplTest {
         verify(reminderRepository, never()).save(any(Reminder.class));
     }
 
+    // Verifies delete reminder removes own reminder.
     @Test
     void deleteReminderRemovesOwnReminder() {
         mockAuthenticatedUser();
@@ -205,6 +219,7 @@ class ReminderServiceImplTest {
         verify(reminderRepository).delete(reminder);
     }
 
+    // Verifies delete reminder rejects missing reminder.
     @Test
     void deleteReminderRejectsMissingReminder() {
         mockAuthenticatedUser();
@@ -218,6 +233,7 @@ class ReminderServiceImplTest {
         verify(reminderRepository, never()).delete(any(Reminder.class));
     }
 
+    // Verifies invalid token is rejected.
     @Test
     void invalidTokenIsRejected() {
         when(tokenService.isTokenValid("bad-token")).thenReturn(false);
@@ -228,3 +244,4 @@ class ReminderServiceImplTest {
         );
     }
 }
+

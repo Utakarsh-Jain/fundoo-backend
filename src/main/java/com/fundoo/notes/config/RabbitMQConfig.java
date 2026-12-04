@@ -36,16 +36,19 @@ public class RabbitMQConfig {
     @Value("${app.rabbitmq.reminder-routing-key}")
     private String reminderRoutingKey;
 
+    // Handles reminder queue.
     @Bean
     public Queue reminderQueue() {
         return QueueBuilder.durable(reminderQueue).build();
     }
 
+    // Handles reminder exchange.
     @Bean
     public DirectExchange reminderExchange() {
         return new DirectExchange(reminderExchange);
     }
 
+    // Handles reminder binding.
     @Bean
     public Binding reminderBinding() {
         return BindingBuilder.bind(reminderQueue())
@@ -53,11 +56,13 @@ public class RabbitMQConfig {
                 .with(reminderRoutingKey);
     }
 
+    // Handles jackson json message converter.
     @Bean
     public MessageConverter jacksonJsonMessageConverter() {
         return new JacksonJsonMessageConverter();
     }
 
+    // Handles rabbit template.
     @Bean
     public RabbitTemplate rabbitTemplate(
             ConnectionFactory connectionFactory,
@@ -68,6 +73,7 @@ public class RabbitMQConfig {
         return template;
     }
 
+    // Handles rabbit listener container factory.
     @Bean
     public SimpleRabbitListenerContainerFactory rabbitListenerContainerFactory(
             ConnectionFactory connectionFactory,
@@ -82,3 +88,4 @@ public class RabbitMQConfig {
         return factory;
     }
 }
+

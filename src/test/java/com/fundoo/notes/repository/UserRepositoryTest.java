@@ -119,4 +119,17 @@ class UserRepositoryTest {
         assertTrue(result.isPresent());
         assertEquals(savedUser.getId(), result.get().getId());
     }
+
+    // Verifies should update email verified status.
+    @Test
+    void shouldUpdateEmailVerifiedStatus() {
+        String email = UUID.randomUUID() + "@gmail.com";
+        User user = userRepository.save(new User("Utkarsh", email, "password123"));
+        user.setEmailVerified(true);
+        userRepository.save(user);
+
+        User reloaded = userRepository.findByEmail(email).orElseThrow();
+        assertTrue(reloaded.isEmailVerified());
+    }
 }
+

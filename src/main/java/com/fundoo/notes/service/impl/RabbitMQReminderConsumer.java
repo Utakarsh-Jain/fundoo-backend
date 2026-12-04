@@ -21,6 +21,7 @@ public class RabbitMQReminderConsumer {
     private static final Logger logger =
             LoggerFactory.getLogger(RabbitMQReminderConsumer.class);
 
+    // Handles consume.
     @RabbitListener(queues = "${app.rabbitmq.reminder-queue}")
     public void consume(ReminderEvent event) {
 
@@ -33,3 +34,4 @@ public class RabbitMQReminderConsumer {
         );
     }
 }
+

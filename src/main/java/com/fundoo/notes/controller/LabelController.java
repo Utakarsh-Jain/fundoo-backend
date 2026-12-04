@@ -26,6 +26,7 @@ public class LabelController {
 
     private final LabelService labelService;
 
+    // Initializes LabelController dependencies.
     public LabelController(LabelService labelService) {
         this.labelService = labelService;
     }
@@ -100,3 +101,4 @@ public class LabelController {
     }
 
 }
+

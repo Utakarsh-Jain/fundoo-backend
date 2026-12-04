@@ -1,5 +1,12 @@
 package com.fundoo.notes.service.impl;
 
+/*
+ * Class Name  : AuthServiceImplTest
+ * Description : Tests AuthServiceImpl behavior and contracts.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 import com.fundoo.notes.entity.User;
 import com.fundoo.notes.exception.InvalidTokenException;
 import com.fundoo.notes.repository.UserRepository;
@@ -59,6 +66,7 @@ class AuthServiceImplTest {
         );
     }
 
+    // Verifies sends verification email for unverified user.
     @Test
     void sendsVerificationEmailForUnverifiedUser() {
         User user = new User("Utakarsh", "user@example.com", "hash");
@@ -78,6 +86,7 @@ class AuthServiceImplTest {
         );
     }
 
+    // Verifies skips verification email for verified user.
     @Test
     void skipsVerificationEmailForVerifiedUser() {
         User user = new User("Utakarsh", "user@example.com", "hash");
@@ -97,6 +106,7 @@ class AuthServiceImplTest {
         );
     }
 
+    // Verifies verifies email using stored token.
     @Test
     void verifiesEmailUsingStoredToken() {
         User user = new User("Utakarsh", "user@example.com", "hash");
@@ -111,6 +121,7 @@ class AuthServiceImplTest {
         verify(userRepository).save(user);
     }
 
+    // Verifies rejects invalid verification token.
     @Test
     void rejectsInvalidVerificationToken() {
         when(authTokenStore.consumeVerificationToken("bad-token"))
@@ -123,6 +134,7 @@ class AuthServiceImplTest {
         verify(userRepository, never()).save(any(User.class));
     }
 
+    // Verifies sends password reset email for known user.
     @Test
     void sendsPasswordResetEmailForKnownUser() {
         User user = new User("Utakarsh", "user@example.com", "hash");
@@ -141,6 +153,7 @@ class AuthServiceImplTest {
         );
     }
 
+    // Verifies resets password using stored token.
     @Test
     void resetsPasswordUsingStoredToken() {
         User user = new User("Utakarsh", "user@example.com", "old-hash");
@@ -157,6 +170,7 @@ class AuthServiceImplTest {
         verify(userRepository).save(user);
     }
 
+    // Verifies invalidates jwt during logout.
     @Test
     void invalidatesJwtDuringLogout() {
         when(tokenService.isTokenValid("jwt-token")).thenReturn(true);
@@ -169,6 +183,7 @@ class AuthServiceImplTest {
         );
     }
 
+    // Verifies skips invalidation for missing bearer token.
     @Test
     void skipsInvalidationForMissingBearerToken() {
         authService.logout(null);
@@ -179,3 +194,4 @@ class AuthServiceImplTest {
         );
     }
 }
+

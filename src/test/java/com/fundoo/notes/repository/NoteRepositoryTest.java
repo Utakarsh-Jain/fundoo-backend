@@ -151,4 +151,12 @@ class NoteRepositoryTest {
                 notes.get(0).getTitle()
         );
     }
+
+    // Verifies should return empty list when user has no notes.
+    @Test
+    void shouldReturnEmptyListWhenUserHasNoNotes() {
+        User user = createTestUser();
+        assertTrue(noteRepository.findByUserId(user.getId()).isEmpty());
+    }
 }
+

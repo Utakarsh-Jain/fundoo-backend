@@ -13,9 +13,11 @@ public class LabelResponseDto {
     private Long id;
     private String name;
 
+    // Initializes LabelResponseDto dependencies.
     public LabelResponseDto() {
     }
 
+    // Initializes LabelResponseDto dependencies.
     public LabelResponseDto(Long id, String name) {
         this.id = id;
         this.name = name;
@@ -41,3 +43,4 @@ public class LabelResponseDto {
         this.name = name;
     }
 }
+

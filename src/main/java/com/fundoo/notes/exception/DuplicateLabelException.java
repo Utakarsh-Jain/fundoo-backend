@@ -10,7 +10,9 @@ package com.fundoo.notes.exception;
 
 public class DuplicateLabelException extends RuntimeException {
 
+    // Initializes DuplicateLabelException dependencies.
     public DuplicateLabelException(String message) {
         super(message);
     }
 }
+

@@ -42,6 +42,7 @@ public class NoteServiceImpl implements NoteService {
     private final TokenService tokenService;
     private final ReminderRepository reminderRepository;
 
+    // Initializes NoteServiceImpl dependencies.
     public NoteServiceImpl(
             NoteRepository noteRepository,
             UserRepository userRepository,
@@ -54,6 +55,7 @@ public class NoteServiceImpl implements NoteService {
         this.reminderRepository = reminderRepository;
     }
 
+    // Handles create note.
     @Override
     @Transactional
     @CacheEvict(value = "notes", allEntries = true)
@@ -81,6 +83,7 @@ public class NoteServiceImpl implements NoteService {
         return mapToResponse(savedNote);
     }
 
+    // Handles get all notes.
     @Override
     @Transactional(readOnly = true)
     @Cacheable(value = "notes", key = "#root.target.getUserIdFromToken(#p0)")
@@ -103,6 +106,7 @@ public class NoteServiceImpl implements NoteService {
                 .toList();
     }
 
+    // Handles update note.
     @Override
     @Transactional
     @CacheEvict(value = "notes", allEntries = true)
@@ -124,6 +128,7 @@ public class NoteServiceImpl implements NoteService {
         return mapToResponse(updatedNote);
     }
 
+    // Handles restore note.
     @Override
     @Transactional
     @CacheEvict(value = "notes", allEntries = true)
@@ -141,6 +146,7 @@ public class NoteServiceImpl implements NoteService {
         return mapToResponse(restoredNote);
     }
 
+    // Handles permanently delete note.
     @Override
     @Transactional
     @CacheEvict(value = "notes", allEntries = true)
@@ -160,6 +166,7 @@ public class NoteServiceImpl implements NoteService {
         logger.info("Note permanently deleted. Note ID: {}", noteId);
     }
 
+    // Handles toggle pin.
     @Override
     @Transactional
     @CacheEvict(value = "notes", allEntries = true)
@@ -177,6 +184,7 @@ public class NoteServiceImpl implements NoteService {
         return mapToResponse(updatedNote);
     }
 
+    // Handles toggle archive.
     @Override
     @Transactional
     @CacheEvict(value = "notes", allEntries = true)
@@ -194,6 +202,7 @@ public class NoteServiceImpl implements NoteService {
         return mapToResponse(updatedNote);
     }
 
+    // Handles toggle trash.
     @Override
     @Transactional
     @CacheEvict(value = "notes", allEntries = true)
@@ -218,6 +227,7 @@ public class NoteServiceImpl implements NoteService {
         return findUserFromToken(token).getId();
     }
 
+    // Handles find note for user.
     private Note findNoteForUser(Long noteId, String token) {
 
         User user = findUserFromToken(token);
@@ -242,6 +252,7 @@ public class NoteServiceImpl implements NoteService {
         return note;
     }
 
+    // Handles find user from token.
     private User findUserFromToken(String token) {
 
         if (token == null || token.isBlank()) {
@@ -278,6 +289,7 @@ public class NoteServiceImpl implements NoteService {
         return user;
     }
 
+    // Handles map to response.
     private NoteResponseDto mapToResponse(Note note) {
 
         List<LabelResponseDto> labels = note.getLabels()
@@ -300,3 +312,4 @@ public class NoteServiceImpl implements NoteService {
     }
 
 }
+

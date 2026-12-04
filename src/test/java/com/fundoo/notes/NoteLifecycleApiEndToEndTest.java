@@ -1,5 +1,12 @@
 package com.fundoo.notes;
 
+/*
+ * Class Name  : NoteLifecycleApiEndToEndTest
+ * Description : Tests NoteLifecycleApiEndToEnd behavior and contracts.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 import com.fasterxml.jackson.databind.MapperFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fundoo.notes.controller.NoteController;
@@ -53,6 +60,7 @@ class NoteLifecycleApiEndToEndTest {
                 .build();
     }
 
+    // Verifies put updates note through the web layer.
     @Test
     void putUpdatesNoteThroughTheWebLayer() throws Exception {
         NoteRequestDto request = new NoteRequestDto(
@@ -85,6 +93,7 @@ class NoteLifecycleApiEndToEndTest {
                         .value("Updated description"));
     }
 
+    // Verifies put rejects blank title.
     @Test
     void putRejectsBlankTitle() throws Exception {
         mockMvc.perform(put("/api/notes/10")
@@ -97,6 +106,7 @@ class NoteLifecycleApiEndToEndTest {
                         .value("Note title is required"));
     }
 
+    // Verifies patch restores note through the web layer.
     @Test
     void patchRestoresNoteThroughTheWebLayer() throws Exception {
         when(noteService.restoreNote(10L, "Bearer token"))
@@ -117,6 +127,7 @@ class NoteLifecycleApiEndToEndTest {
                 .andExpect(jsonPath("$.trashed").value(false));
     }
 
+    // Verifies delete permanently removes note through the web layer.
     @Test
     void deletePermanentlyRemovesNoteThroughTheWebLayer() throws Exception {
         mockMvc.perform(delete("/api/notes/10")
@@ -125,4 +136,25 @@ class NoteLifecycleApiEndToEndTest {
 
         verify(noteService).permanentlyDeleteNote(10L, "Bearer token");
     }
+
+    // Verifies patch toggles pin through the web layer.
+    @Test
+    void patchTogglesPinThroughTheWebLayer() throws Exception {
+        when(noteService.togglePin(10L, "Bearer token"))
+                .thenReturn(new NoteResponseDto(
+                        10L,
+                        "Project",
+                        "Project note",
+                        true,
+                        false,
+                        false,
+                        List.of()
+                ));
+
+        mockMvc.perform(patch("/api/notes/10/pin")
+                        .header("Authorization", "Bearer token"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.pinned").value(true));
+    }
 }
+

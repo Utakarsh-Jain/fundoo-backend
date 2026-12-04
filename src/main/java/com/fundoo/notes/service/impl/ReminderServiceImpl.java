@@ -45,6 +45,7 @@ public class ReminderServiceImpl implements ReminderService {
     private final TokenService tokenService;
     private final ReminderEventPublisher eventPublisher;
 
+    // Initializes ReminderServiceImpl dependencies.
     public ReminderServiceImpl(
             ReminderRepository reminderRepository,
             NoteRepository noteRepository,
@@ -59,6 +60,7 @@ public class ReminderServiceImpl implements ReminderService {
         this.eventPublisher = eventPublisher;
     }
 
+    // Handles create reminder.
     @Override
     @Transactional
     public ReminderResponseDto createReminder(
@@ -83,6 +85,7 @@ public class ReminderServiceImpl implements ReminderService {
         Reminder reminder = reminderRepository.save(
                 new Reminder(note, user, request.getReminderTime()));
 
+        // Handles publish event.
         publishEvent(reminder, user);
 
         logger.info(
@@ -94,6 +97,7 @@ public class ReminderServiceImpl implements ReminderService {
         return mapToResponse(reminder);
     }
 
+    // Handles get all reminders.
     @Override
     @Transactional(readOnly = true)
     public List<ReminderResponseDto> getAllReminders(String token) {
@@ -107,6 +111,7 @@ public class ReminderServiceImpl implements ReminderService {
                 .toList();
     }
 
+    // Handles update reminder.
     @Override
     @Transactional
     public ReminderResponseDto updateReminder(
@@ -121,6 +126,7 @@ public class ReminderServiceImpl implements ReminderService {
 
         Reminder updatedReminder = reminderRepository.save(reminder);
 
+        // Handles publish event.
         publishEvent(updatedReminder, user);
 
         logger.info(
@@ -132,6 +138,7 @@ public class ReminderServiceImpl implements ReminderService {
         return mapToResponse(updatedReminder);
     }
 
+    // Handles delete reminder.
     @Override
     @Transactional
     public void deleteReminder(Long reminderId, String token) {
@@ -203,3 +210,4 @@ public class ReminderServiceImpl implements ReminderService {
         );
     }
 }
+

@@ -1,5 +1,12 @@
 package com.fundoo.notes.controller;
 
+/*
+ * Class Name  : ReminderControllerTest
+ * Description : Tests ReminderController behavior and contracts.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 import com.fundoo.notes.dto.request.ReminderRequestDto;
 import com.fundoo.notes.dto.request.ReminderUpdateRequestDto;
 import com.fundoo.notes.dto.response.ReminderResponseDto;
@@ -39,6 +46,7 @@ class ReminderControllerTest {
         response = new ReminderResponseDto(100L, 20L, "Project", reminderTime);
     }
 
+    // Verifies create reminder delegates to service and returns created.
     @Test
     void createReminderDelegatesToServiceAndReturnsCreated() {
         ReminderRequestDto request = new ReminderRequestDto();
@@ -54,6 +62,7 @@ class ReminderControllerTest {
         assertEquals(100L, result.getBody().getId());
     }
 
+    // Verifies get all reminders delegates to service and returns ok.
     @Test
     void getAllRemindersDelegatesToServiceAndReturnsOk() {
         when(reminderService.getAllReminders("Bearer token"))
@@ -66,6 +75,7 @@ class ReminderControllerTest {
         assertEquals(1, result.getBody().size());
     }
 
+    // Verifies update reminder delegates to service and returns ok.
     @Test
     void updateReminderDelegatesToServiceAndReturnsOk() {
         ReminderUpdateRequestDto request = new ReminderUpdateRequestDto();
@@ -80,6 +90,7 @@ class ReminderControllerTest {
         assertEquals(100L, result.getBody().getId());
     }
 
+    // Verifies delete reminder delegates to service and returns no content.
     @Test
     void deleteReminderDelegatesToServiceAndReturnsNoContent() {
         ResponseEntity<Void> result =
@@ -88,4 +99,17 @@ class ReminderControllerTest {
         assertEquals(HttpStatus.NO_CONTENT, result.getStatusCode());
         verify(reminderService).deleteReminder(100L, "Bearer token");
     }
+
+    // Verifies get all reminders returns empty list when no reminders exist.
+    @Test
+    void getAllRemindersReturnsEmptyListWhenNoRemindersExist() {
+        when(reminderService.getAllReminders("Bearer token")).thenReturn(List.of());
+
+        ResponseEntity<List<ReminderResponseDto>> result =
+                reminderController.getAllReminders("Bearer token");
+
+        assertEquals(HttpStatus.OK, result.getStatusCode());
+        assertEquals(0, result.getBody().size());
+    }
 }
+

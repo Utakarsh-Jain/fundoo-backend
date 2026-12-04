@@ -1,5 +1,12 @@
 package com.fundoo.notes.service.impl;
 
+/*
+ * Class Name  : LabelServiceImplTest
+ * Description : Tests LabelServiceImpl behavior and contracts.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 import com.fundoo.notes.dto.request.LabelRequestDto;
 import com.fundoo.notes.dto.response.LabelResponseDto;
 import com.fundoo.notes.entity.Label;
@@ -68,6 +75,7 @@ class LabelServiceImplTest {
         return request;
     }
 
+    // Verifies update label trims and renames own label.
     @Test
     void updateLabelTrimsAndRenamesOwnLabel() {
         mockAuthenticatedUser();
@@ -88,6 +96,7 @@ class LabelServiceImplTest {
         verify(labelRepository).save(label);
     }
 
+    // Verifies update label allows keeping the same name.
     @Test
     void updateLabelAllowsKeepingTheSameName() {
         mockAuthenticatedUser();
@@ -108,6 +117,7 @@ class LabelServiceImplTest {
                 "Work", 1L, 10L);
     }
 
+    // Verifies update label rejects case insensitive duplicate.
     @Test
     void updateLabelRejectsCaseInsensitiveDuplicate() {
         mockAuthenticatedUser();
@@ -127,6 +137,7 @@ class LabelServiceImplTest {
         verify(labelRepository, never()).save(any(Label.class));
     }
 
+    // Verifies update label rejects missing label.
     @Test
     void updateLabelRejectsMissingLabel() {
         mockAuthenticatedUser();
@@ -140,6 +151,7 @@ class LabelServiceImplTest {
         verify(labelRepository, never()).save(any(Label.class));
     }
 
+    // Verifies update label rejects another users label.
     @Test
     void updateLabelRejectsAnotherUsersLabel() {
         mockAuthenticatedUser();
@@ -159,6 +171,7 @@ class LabelServiceImplTest {
         verify(labelRepository, never()).save(any(Label.class));
     }
 
+    // Verifies update label rejects invalid token.
     @Test
     void updateLabelRejectsInvalidToken() {
         assertThrows(
@@ -167,6 +180,7 @@ class LabelServiceImplTest {
                         10L, "", request("Office")));
     }
 
+    // Verifies create label rejects case insensitive duplicate.
     @Test
     void createLabelRejectsCaseInsensitiveDuplicate() {
         mockAuthenticatedUser();
@@ -183,3 +197,4 @@ class LabelServiceImplTest {
         verify(labelRepository, never()).save(any(Label.class));
     }
 }
+

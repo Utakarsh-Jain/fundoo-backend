@@ -21,19 +21,24 @@ public class ReminderRequestDto {
     @Future(message = "Reminder time must be in the future")
     private LocalDateTime reminderTime;
 
+    // Handles get note id.
     public Long getNoteId() {
         return noteId;
     }
 
+    // Handles set note id.
     public void setNoteId(Long noteId) {
         this.noteId = noteId;
     }
 
+    // Handles get reminder time.
     public LocalDateTime getReminderTime() {
         return reminderTime;
     }
 
+    // Handles set reminder time.
     public void setReminderTime(LocalDateTime reminderTime) {
         this.reminderTime = reminderTime;
     }
 }
+

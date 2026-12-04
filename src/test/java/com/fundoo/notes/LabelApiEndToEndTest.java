@@ -1,5 +1,12 @@
 package com.fundoo.notes;
 
+/*
+ * Class Name  : LabelApiEndToEndTest
+ * Description : Tests LabelApiEndToEnd behavior and contracts.
+ * Author      : Utakarsh Jain
+ * Date        : 04/12/2026
+ */
+
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -27,7 +34,10 @@ import java.time.LocalDateTime;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -72,6 +82,7 @@ class LabelApiEndToEndTest {
                 .build();
     }
 
+    // Verifies put renames label through the web layer.
     @Test
     void putRenamesLabelThroughTheWebLayer() throws Exception {
         when(labelService.updateLabel(
@@ -87,6 +98,7 @@ class LabelApiEndToEndTest {
                 .andExpect(jsonPath("$.name").value("Office"));
     }
 
+    // Verifies put rejects blank label name.
     @Test
     void putRejectsBlankLabelName() throws Exception {
         mockMvc.perform(put("/api/labels/1")
@@ -99,6 +111,7 @@ class LabelApiEndToEndTest {
                         .value("Label name is required"));
     }
 
+    // Verifies put returns conflict for duplicate name.
     @Test
     void putReturnsConflictForDuplicateName() throws Exception {
         when(labelService.updateLabel(
@@ -114,4 +127,30 @@ class LabelApiEndToEndTest {
                 .andExpect(jsonPath("$.message")
                         .value("Label already exists"));
     }
+
+    // Verifies post creates label and returns created.
+    @Test
+    void postCreatesLabelAndReturnsCreated() throws Exception {
+        when(labelService.createLabel(eq("Bearer token"), any(LabelRequestDto.class)))
+                .thenReturn(new LabelResponseDto(1L, "Work"));
+
+        mockMvc.perform(post("/api/labels")
+                        .header("Authorization", "Bearer token")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"Work\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.name").value("Work"));
+    }
+
+    // Verifies delete removes label and returns no content.
+    @Test
+    void deleteRemovesLabelAndReturnsNoContent() throws Exception {
+        mockMvc.perform(delete("/api/labels/1")
+                        .header("Authorization", "Bearer token"))
+                .andExpect(status().isNoContent());
+
+        verify(labelService).deleteLabel(1L, "Bearer token");
+    }
 }
+

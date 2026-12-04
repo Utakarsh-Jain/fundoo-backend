@@ -175,4 +175,17 @@ class AttachmentApiEndToEndTest {
                 ))
                 .andExpect(header().exists(HttpHeaders.CONTENT_DISPOSITION));
     }
+
+    // Verifies should return bad request when downloading invalid attachment.
+    @Test
+    void shouldReturnBadRequestWhenDownloadingInvalidAttachment() throws Exception {
+        when(attachmentService.getAttachment(999L, "Bearer token"))
+                .thenThrow(new InvalidAttachmentException("Attachment not found"));
+
+        mockMvc.perform(get("/api/attachments/999/download")
+                        .header("Authorization", "Bearer token"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Attachment not found"));
+    }
 }
+

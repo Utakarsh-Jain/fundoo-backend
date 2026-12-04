@@ -10,8 +10,11 @@ package com.fundoo.notes.service;
 
 public interface OtpService {
 
+    // Handles generate otp.
     String generateOtp(String email);
 
+    // Handles verify otp.
     boolean verifyOtp(String email, String otp);
 
 }
+
